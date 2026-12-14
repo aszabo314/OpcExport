@@ -372,7 +372,11 @@ map_Kd model_{outIndex}_atlas.jpg
                 Log.startTimed "loading geometry and texture"
                 let (ig,_) = Patch.load p ViewerModality.XYZ l.info
                 let texPath = Patch.extractTexturePath p l.info 0
-                let tex = PixImage.Load(texPath).ToPixImage<byte>(Col.Format.RGBA)
+                // OPC tile textures are LZW TIFFs with Predictor=2 AND PlanarConfiguration=2.
+                // ImageSharp (the highest-priority loader) silently skips the horizontal
+                // differencing reconstruction for planar TIFFs, yielding difference images
+                // instead of pixels. DevIL (libtiff) decodes them bit-exactly, so force it.
+                let tex = PixImage.Load(texPath, Aardvark.Data.PixImageDevil.Loader).ToPixImage<byte>(Col.Format.RGBA)
                 Log.stop()
 
                 let region = add texPath tex
@@ -685,11 +689,12 @@ let main argv =
     // ] @"D:\bla\mergeObj\Hess-201811\mergy201811"
     // exit 0
     exportToObj [
-        // @"D:\bla\opc\VictoriaCrater\HiRISE_VictoriaCrater"
-        // @"D:\bla\opc\VictoriaCrater\HiRISE_VictoriaCrater_SuperResolution"
-        @"D:\bla\opc\VictoriaCrater\MER-B_CapeDesire_wbs"
-    ] @"D:\bla\OpcObj" true
-    exit 0 
+        @"D:\bla\OpcInput\study_extracted\Job_0789_8808-034-rad_opc"
+        @"D:\bla\OpcInput\study_extracted\Job_0791_8814-034-rad_opc"
+        @"D:\bla\OpcInput\study_extracted\Job_0792_8817-110-rad_opc"
+        @"D:\bla\OpcInput\study_extracted\Job_0805_8826-034-rad_opc"
+    ] @"D:\bla\OpcInput\study_converted_fixed" true
+    exit 0
     
 
     0

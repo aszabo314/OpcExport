@@ -1,0 +1,14 @@
+Blender post-processing in D:\bla\OpcInput\study_converted   (checked 2026-08-06)
+
+- 3 of 4 outputs are NOT exportToObj output anymore -- re-exported from Blender 5.0.1
+  over the originals: Job_0789 (13:26), Job_0792 (13:40), Job_0805 (13:46), all 2026-06-17
+- Job_0791 is still pristine tool output (UTF-8 BOM, "f a/b", no vn, %.5f)
+- Blender markers: "# Blender 5.0.1" header, "f a/b/c", vn block added, %.6f,
+  material renamed mtl0.002 / mtl0.003
+- The edit was a spatial crop only -- no axis swap, no rescale, no re-centering:
+    Job_0789   332 x 338 x  42 m  ->   16 x  15 x  4 m
+    Job_0792  2311 x2854 x 312 m  ->  163 x 254 x 24 m
+    Job_0805   175 x 338 x  33 m  ->   76 x 101 x 11 m
+- _atlas.jpg, model_centroid.txt, model_bbox.txt are all still original (13:08)
+  -> they describe the FULL export, not the crops
+- Crops still texture correctly: UVs unchanged, mtl still points at the original atlas
